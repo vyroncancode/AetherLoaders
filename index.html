@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Loaders — Handcrafted CSS & JS Preloaders</title>
+    <!-- Custom Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-dasharray='42 18'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#121215',
+                        border: '#27272a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for code blocks */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Base Variables for Loaders */
+        :root {
+            --loader-color: #38bdf8;
+            --loader-size: 64px;
+            --loader-speed: 1.6s;
+        }
+
+        /* =========================================
+           1. QUANTUM TESSERACT (3D Folding Prism)
+           ========================================= */
+        .loader-tesseract {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: tesseract-spin calc(var(--loader-speed) * 2.5) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+        .loader-tesseract span {
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--loader-color);
+            border-radius: 14%;
+            box-shadow: 0 0 15px color-mix(in srgb, var(--loader-color) 30%, transparent), inset 0 0 10px color-mix(in srgb, var(--loader-color) 20%, transparent);
+        }
+        .loader-tesseract span:nth-child(1) {
+            animation: tesseract-inner var(--loader-speed) ease-in-out infinite alternate;
+        }
+        .loader-tesseract span:nth-child(2) {
+            transform: rotate(45deg) scale(0.7);
+            animation: tesseract-outer var(--loader-speed) ease-in-out infinite alternate;
+        }
+        @keyframes tesseract-spin {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes tesseract-inner {
+            0% { transform: scale(1) rotate(0deg); border-radius: 14%; }
+            100% { transform: scale(0.55) rotate(90deg); border-radius: 50%; }
+        }
+        @keyframes tesseract-outer {
+            0% { transform: scale(0.65) rotate(45deg); border-radius: 50%; }
+            100% { transform: scale(1.05) rotate(-45deg); border-radius: 14%; }
+        }
+
+        /* =========================================
+           2. MAGNETIC MERCURY (Gooey Orbit)
+           ========================================= */
+        .loader-mercury {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            filter: contrast(18);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-mercury-core {
+            width: 34%;
+            height: 34%;
+            background: var(--loader-color);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: mercury-pulse var(--loader-speed) ease-in-out infinite;
+        }
+        .loader-mercury-drop {
+            position: absolute;
+            width: 22%;
+            height: 22%;
+            background: var(--loader-color);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: mercury-orbit var(--loader-speed) cubic-bezier(0.76, 0, 0.24, 1) infinite;
+        }
+        @keyframes mercury-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.75); }
+        }
+        @keyframes mercury-orbit {
+            0% { transform: rotate(0deg) translateX(135%) scale(0.6); }
+            50% { transform: rotate(180deg) translateX(25%) scale(1.1); }
+            100% { transform: rotate(360deg) translateX(135%) scale(0.6); }
+        }
+
+        /* =========================================
+           3. CHRONO PENDULUM (Newton's Light)
+           ========================================= */
+        .loader-pendulum {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+        .loader-pendulum span {
+            width: 14%;
+            height: 14%;
+            border-radius: 50%;
+            background: var(--loader-color);
+            box-shadow: 0 0 10px color-mix(in srgb, var(--loader-color) 60%, transparent);
+        }
+        .loader-pendulum span:first-child {
+            transform-origin: 50% -250%;
+            animation: swing-left var(--loader-speed) ease-in-out infinite;
+        }
+        .loader-pendulum span:last-child {
+            transform-origin: 50% -250%;
+            animation: swing-right var(--loader-speed) ease-in-out infinite;
+        }
+        @keyframes swing-left {
+            0%, 50%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(38deg); }
+        }
+        @keyframes swing-right {
+            0%, 50%, 100% { transform: rotate(0deg); }
+            75% { transform: rotate(-38deg); }
+        }
+
+        /* =========================================
+           4. ORIGAMI RIBBON (Geometric Unfold)
+           ========================================= */
+        .loader-origami {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            transform: rotate(45deg) scale(0.75);
+        }
+        .loader-origami span {
+            background: var(--loader-color);
+            border-radius: 3px;
+            animation: origami-fold calc(var(--loader-speed) * 1.4) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .loader-origami span:nth-child(1) { animation-delay: 0s; transform-origin: bottom right; }
+        .loader-origami span:nth-child(2) { animation-delay: calc(var(--loader-speed) * 0.18); transform-origin: bottom left; opacity: 0.85; }
+        .loader-origami span:nth-child(4) { animation-delay: calc(var(--loader-speed) * 0.36); transform-origin: top left; opacity: 0.7; }
+        .loader-origami span:nth-child(3) { animation-delay: calc(var(--loader-speed) * 0.54); transform-origin: top right; opacity: 0.55; }
+        @keyframes origami-fold {
+            0%, 10% { transform: perspective(140px) rotateX(-180deg); opacity: 0; }
+            25%, 75% { transform: perspective(140px) rotateX(0deg); opacity: 1; }
+            90%, 100% { transform: perspective(140px) rotateY(180deg); opacity: 0; }
+        }
+
+        /* =========================================
+           5. ECLIPSE CORONA (Solar Interference)
+           ========================================= */
+        .loader-eclipse {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-eclipse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--loader-color);
+            border-right-color: var(--loader-color);
+            filter: drop-shadow(0 0 8px var(--loader-color));
+            animation: eclipse-spin var(--loader-speed) linear infinite;
+        }
+        .loader-eclipse::after {
+            content: '';
+            position: absolute;
+            inset: 16%;
+            border-radius: 50%;
+            border: 2px dashed color-mix(in srgb, var(--loader-color) 60%, transparent);
+            animation: eclipse-spin calc(var(--loader-speed) * 1.8) linear infinite reverse;
+        }
+        .loader-eclipse-core {
+            width: 32%;
+            height: 32%;
+            border-radius: 50%;
+            background: var(--loader-color);
+            box-shadow: 0 0 20px var(--loader-color);
+            animation: eclipse-breathe var(--loader-speed) ease-in-out infinite alternate;
+        }
+        @keyframes eclipse-spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes eclipse-breathe {
+            from { transform: scale(0.7); opacity: 0.5; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* =========================================
+           6. DNA HELIX MATRIX (Wave Interference)
+           ========================================= */
+        .loader-helix {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+        }
+        .loader-helix-col {
+            height: 70%;
+            width: 10%;
+            position: relative;
+        }
+        .loader-helix-col::before,
+        .loader-helix-col::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--loader-color);
+        }
+        .loader-helix-col::before {
+            top: 0;
+            animation: helix-top var(--loader-speed) ease-in-out infinite;
+        }
+        .loader-helix-col::after {
+            bottom: 0;
+            opacity: 0.45;
+            animation: helix-bottom var(--loader-speed) ease-in-out infinite;
+        }
+        .loader-helix-col:nth-child(1)::before, .loader-helix-col:nth-child(1)::after { animation-delay: 0s; }
+        .loader-helix-col:nth-child(2)::before, .loader-helix-col:nth-child(2)::after { animation-delay: calc(var(--loader-speed) * -0.15); }
+        .loader-helix-col:nth-child(3)::before, .loader-helix-col:nth-child(3)::after { animation-delay: calc(var(--loader-speed) * -0.30); }
+        .loader-helix-col:nth-child(4)::before, .loader-helix-col:nth-child(4)::after { animation-delay: calc(var(--loader-speed) * -0.45); }
+        .loader-helix-col:nth-child(5)::before, .loader-helix-col:nth-child(5)::after { animation-delay: calc(var(--loader-speed) * -0.60); }
+
+        @keyframes helix-top {
+            0%, 100% { transform: translateY(0) scale(1); z-index: 2; opacity: 1; }
+            50% { transform: translateY(550%) scale(0.6); z-index: 1; opacity: 0.4; }
+        }
+        @keyframes helix-bottom {
+            0%, 100% { transform: translateY(0) scale(0.6); z-index: 1; opacity: 0.4; }
+            50% { transform: translateY(-550%) scale(1); z-index: 2; opacity: 1; }
+        }
+
+        /* =========================================
+           7. CYBER HEXAGON (Laser Vector Draw)
+           ========================================= */
+        .loader-hex {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-hex svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .loader-hex polygon {
+            fill: none;
+            stroke: var(--loader-color);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 180;
+            stroke-dashoffset: 180;
+            animation: hex-draw calc(var(--loader-speed) * 1.3) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+        .loader-hex circle {
+            fill: var(--loader-color);
+            transform-origin: center;
+            animation: hex-dot calc(var(--loader-speed) * 1.3) ease-in-out infinite;
+        }
+        @keyframes hex-draw {
+            0% { stroke-dashoffset: 180; transform: rotate(0deg); transform-origin: center; }
+            50% { stroke-dashoffset: 0; transform: rotate(120deg); transform-origin: center; }
+            100% { stroke-dashoffset: -180; transform: rotate(240deg); transform-origin: center; }
+        }
+        @keyframes hex-dot {
+            0%, 100% { transform: scale(0.5); opacity: 0.4; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* =========================================
+           8. GRAVITY SINGULARITY (Event Horizon)
+           ========================================= */
+        .loader-singularity {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-singularity span {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--loader-color);
+            opacity: 0;
+            animation: singularity-implode var(--loader-speed) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        .loader-singularity span:nth-child(1) { animation-delay: 0s; }
+        .loader-singularity span:nth-child(2) { animation-delay: calc(var(--loader-speed) * 0.33); }
+        .loader-singularity span:nth-child(3) { animation-delay: calc(var(--loader-speed) * 0.66); }
+        .loader-singularity-dot {
+            width: 18%;
+            height: 18%;
+            background: var(--loader-color);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--loader-color);
+        }
+        @keyframes singularity-implode {
+            0% { width: 100%; height: 100%; opacity: 0; transform: scale(1.1); }
+            40% { opacity: 0.85; }
+            100% { width: 16%; height: 16%; opacity: 0; transform: scale(0.5); }
+        }
+
+        /* =========================================
+           9. LIQUID WAVE BAR (Harmonic Equalizer)
+           ========================================= */
+        .loader-harmonic {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8%;
+        }
+        .loader-harmonic span {
+            width: 10%;
+            height: 22%;
+            background: var(--loader-color);
+            border-radius: 999px;
+            animation: harmonic-wave var(--loader-speed) ease-in-out infinite;
+        }
+        .loader-harmonic span:nth-child(1) { animation-delay: 0.0s; }
+        .loader-harmonic span:nth-child(2) { animation-delay: 0.12s; }
+        .loader-harmonic span:nth-child(3) { animation-delay: 0.24s; }
+        .loader-harmonic span:nth-child(4) { animation-delay: 0.36s; }
+        .loader-harmonic span:nth-child(5) { animation-delay: 0.48s; }
+        @keyframes harmonic-wave {
+            0%, 100% { height: 22%; opacity: 0.4; }
+            50% { height: 82%; opacity: 1; box-shadow: 0 0 10px color-mix(in srgb, var(--loader-color) 50%, transparent); }
+        }
+
+        /* =========================================
+           10. MÖBIUS INFINITY (Continuous Ribbon)
+           ========================================= */
+        .loader-mobius {
+            width: var(--loader-size);
+            height: calc(var(--loader-size) * 0.55);
+            position: relative;
+        }
+        .loader-mobius svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .loader-mobius path.track {
+            fill: none;
+            stroke: color-mix(in srgb, var(--loader-color) 18%, transparent);
+            stroke-width: 6;
+            stroke-linecap: round;
+        }
+        .loader-mobius path.pulse {
+            fill: none;
+            stroke: var(--loader-color);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 65 185;
+            filter: drop-shadow(0 0 6px var(--loader-color));
+            animation: mobius-flow calc(var(--loader-speed) * 1.1) linear infinite;
+        }
+        @keyframes mobius-flow {
+            to { stroke-dashoffset: -250; }
+        }
+
+        /* =========================================
+           11. GYROSCOPE GIMBAL (3D Axis Rings)
+           ========================================= */
+        .loader-gyro {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            perspective: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-gyro span {
+            position: absolute;
+            inset: 4%;
+            border-radius: 50%;
+            border: 2px solid var(--loader-color);
+        }
+        .loader-gyro span:nth-child(1) {
+            animation: gyro-x var(--loader-speed) linear infinite;
+        }
+        .loader-gyro span:nth-child(2) {
+            inset: 14%;
+            border-color: color-mix(in srgb, var(--loader-color) 70%, transparent);
+            animation: gyro-y calc(var(--loader-speed) * 1.2) linear infinite;
+        }
+        .loader-gyro span:nth-child(3) {
+            inset: 24%;
+            border-style: dashed;
+            animation: gyro-z calc(var(--loader-speed) * 1.5) linear infinite;
+        }
+        @keyframes gyro-x {
+            0% { transform: rotateX(0deg) rotateY(25deg); }
+            100% { transform: rotateX(360deg) rotateY(25deg); }
+        }
+        @keyframes gyro-y {
+            0% { transform: rotateY(0deg) rotateX(45deg); }
+            100% { transform: rotateY(360deg) rotateX(45deg); }
+        }
+        @keyframes gyro-z {
+            0% { transform: rotateZ(0deg) rotateX(-35deg); }
+            100% { transform: rotateZ(-360deg) rotateX(-35deg); }
+        }
+
+        /* =========================================
+           12. QUANTUM CRADLE (Orbital Swap)
+           ========================================= */
+        .loader-swap {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-swap span {
+            position: absolute;
+            width: 24%;
+            height: 24%;
+            border-radius: 50%;
+            background: var(--loader-color);
+        }
+        .loader-swap span:nth-child(1) {
+            animation: swap-a var(--loader-speed) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+        .loader-swap span:nth-child(2) {
+            opacity: 0.65;
+            animation: swap-b var(--loader-speed) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+        @keyframes swap-a {
+            0%, 100% { transform: translate(-115%, 0) scale(1); z-index: 2; }
+            25% { transform: translate(0, -85%) scale(1.25); z-index: 2; }
+            50% { transform: translate(115%, 0) scale(1); z-index: 1; }
+            75% { transform: translate(0, 85%) scale(0.7); z-index: 1; }
+        }
+        @keyframes swap-b {
+            0%, 100% { transform: translate(115%, 0) scale(1); z-index: 1; }
+            25% { transform: translate(0, 85%) scale(0.7); z-index: 1; }
+            50% { transform: translate(-115%, 0) scale(1); z-index: 2; }
+            75% { transform: translate(0, -85%) scale(1.25); z-index: 2; }
+        }
+
+        /* =========================================
+           13. KINETIC SHUTTER (Camera Aperture)
+           ========================================= */
+        .loader-aperture {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            border-radius: 50%;
+            border: 2px solid color-mix(in srgb, var(--loader-color) 35%, transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .loader-aperture span {
+            position: absolute;
+            width: 55%;
+            height: 55%;
+            border-top: 2px solid var(--loader-color);
+            border-left: 2px solid var(--loader-color);
+            transform-origin: 100% 100%;
+            top: -5%;
+            left: -5%;
+            animation: aperture-blade var(--loader-speed) cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+        }
+        .loader-aperture span:nth-child(1) { --rot: 0deg; }
+        .loader-aperture span:nth-child(2) { --rot: 60deg; }
+        .loader-aperture span:nth-child(3) { --rot: 120deg; }
+        .loader-aperture span:nth-child(4) { --rot: 180deg; }
+        .loader-aperture span:nth-child(5) { --rot: 240deg; }
+        .loader-aperture span:nth-child(6) { --rot: 300deg; }
+        @keyframes aperture-blade {
+            0% { transform: rotate(var(--rot)) translate(18%, 18%) rotate(15deg); }
+            100% { transform: rotate(var(--rot)) translate(42%, 42%) rotate(55deg); }
+        }
+
+        /* =========================================
+           14. NEURAL SYNAPSE (Circuit Matrix)
+           ========================================= */
+        .loader-matrix {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12%;
+            padding: 10%;
+        }
+        .loader-matrix span {
+            background: var(--loader-color);
+            border-radius: 3px;
+            animation: matrix-pulse calc(var(--loader-speed) * 0.9) ease-in-out infinite;
+        }
+        .loader-matrix span:nth-child(1) { animation-delay: 0.0s; }
+        .loader-matrix span:nth-child(2) { animation-delay: 0.1s; }
+        .loader-matrix span:nth-child(3) { animation-delay: 0.2s; }
+        .loader-matrix span:nth-child(4) { animation-delay: 0.1s; }
+        .loader-matrix span:nth-child(5) { animation-delay: 0.2s; }
+        .loader-matrix span:nth-child(6) { animation-delay: 0.3s; }
+        .loader-matrix span:nth-child(7) { animation-delay: 0.2s; }
+        .loader-matrix span:nth-child(8) { animation-delay: 0.3s; }
+        .loader-matrix span:nth-child(9) { animation-delay: 0.4s; }
+        @keyframes matrix-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.25); opacity: 0.2; }
+        }
+
+        /* =========================================
+           15. VORTEX SPIRAL (Golden Fibonacci)
+           ========================================= */
+        .loader-vortex {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: vortex-rotate calc(var(--loader-speed) * 2) linear infinite;
+        }
+        .loader-vortex span {
+            position: absolute;
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            border: 2px solid var(--loader-color);
+        }
+        .loader-vortex span:nth-child(1) {
+            inset: 0;
+            animation: vortex-morph var(--loader-speed) ease-in-out infinite alternate;
+        }
+        .loader-vortex span:nth-child(2) {
+            inset: 16%;
+            opacity: 0.7;
+            animation: vortex-morph var(--loader-speed) ease-in-out infinite alternate-reverse;
+        }
+        .loader-vortex span:nth-child(3) {
+            inset: 32%;
+            opacity: 0.45;
+            animation: vortex-morph calc(var(--loader-speed) * 0.8) ease-in-out infinite alternate;
+        }
+        @keyframes vortex-rotate {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes vortex-morph {
+            0% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+            100% { border-radius: 62% 38% 37% 63% / 59% 56% 44% 41%; transform: rotate(90deg); }
+        }
+
+        /* =========================================
+           16. SONAR LIDAR (Tactical Sweep)
+           ========================================= */
+        .loader-radar {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            border-radius: 50%;
+            position: relative;
+            border: 1.5px solid color-mix(in srgb, var(--loader-color) 40%, transparent);
+            background: radial-gradient(circle, color-mix(in srgb, var(--loader-color) 12%, transparent) 0%, transparent 70%);
+            overflow: hidden;
+        }
+        .loader-radar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent 65%, var(--loader-color) 100%);
+            animation: radar-sweep var(--loader-speed) linear infinite;
+        }
+        .loader-radar::after {
+            content: '';
+            position: absolute;
+            inset: 28%;
+            border-radius: 50%;
+            border: 1px dashed color-mix(in srgb, var(--loader-color) 40%, transparent);
+        }
+        .loader-radar-blip {
+            position: absolute;
+            top: 24%;
+            right: 28%;
+            width: 10%;
+            height: 10%;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 8px var(--loader-color);
+            animation: radar-blip var(--loader-speed) ease-out infinite;
+        }
+        @keyframes radar-sweep {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes radar-blip {
+            0%, 15% { opacity: 1; transform: scale(1.2); }
+            60%, 100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* =========================================
+           17. PRISM REFRACTION (Chromatic Split)
+           ========================================= */
+        .loader-prism {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-prism span {
+            position: absolute;
+            width: 58%;
+            height: 58%;
+            border: 2px solid var(--loader-color);
+            border-radius: 16%;
+            mix-blend-mode: screen;
+        }
+        .loader-prism span:nth-child(1) {
+            animation: prism-shift-1 var(--loader-speed) ease-in-out infinite alternate;
+        }
+        .loader-prism span:nth-child(2) {
+            border-color: #f43f5e;
+            animation: prism-shift-2 var(--loader-speed) ease-in-out infinite alternate;
+        }
+        .loader-prism span:nth-child(3) {
+            border-color: #10b981;
+            animation: prism-shift-3 var(--loader-speed) ease-in-out infinite alternate;
+        }
+        @keyframes prism-shift-1 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-14%, -10%) rotate(45deg); }
+        }
+        @keyframes prism-shift-2 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(14%, -10%) rotate(45deg); }
+        }
+        @keyframes prism-shift-3 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(0, 14%) rotate(45deg); }
+        }
+
+        /* =========================================
+           18. ATOMIC ORBITALS (Rutherford Electron)
+           ========================================= */
+        .loader-atom {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-atom-nucleus {
+            width: 18%;
+            height: 18%;
+            border-radius: 50%;
+            background: var(--loader-color);
+            box-shadow: 0 0 12px var(--loader-color);
+        }
+        .loader-atom-ring {
+            position: absolute;
+            width: 92%;
+            height: 36%;
+            border-radius: 50%;
+            border: 1.5px solid color-mix(in srgb, var(--loader-color) 65%, transparent);
+        }
+        .loader-atom-ring::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--loader-color);
+            box-shadow: 0 0 8px var(--loader-color);
+            animation: atom-electron var(--loader-speed) linear infinite;
+        }
+        .loader-atom-ring:nth-child(1) { transform: rotate(0deg); }
+        .loader-atom-ring:nth-child(2) { transform: rotate(60deg); }
+        .loader-atom-ring:nth-child(2)::after { animation-delay: calc(var(--loader-speed) * -0.33); }
+        .loader-atom-ring:nth-child(3) { transform: rotate(120deg); }
+        .loader-atom-ring:nth-child(3)::after { animation-delay: calc(var(--loader-speed) * -0.66); }
+        @keyframes atom-electron {
+            0% { offset-distance: 0%; transform: translate(-45%, 0) scale(1); }
+            25% { transform: translate(0, 180%) scale(1.2); }
+            50% { transform: translate(45%, 0) scale(1); }
+            75% { transform: translate(0, -180%) scale(0.7); }
+            100% { transform: translate(-45%, 0) scale(1); }
+        }
+
+        /* =========================================
+           19. HOURGLASS FLUX (Sand Transmutation)
+           ========================================= */
+        .loader-hourglass {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: hourglass-flip calc(var(--loader-speed) * 1.6) cubic-bezier(0.76, 0, 0.24, 1) infinite;
+        }
+        .loader-hourglass svg {
+            width: 80%;
+            height: 80%;
+            stroke: var(--loader-color);
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .loader-hourglass .sand-fill {
+            fill: var(--loader-color);
+            stroke: none;
+            animation: sand-drain calc(var(--loader-speed) * 1.6) ease-in-out infinite;
+        }
+        @keyframes hourglass-flip {
+            0%, 40% { transform: rotate(0deg); }
+            50%, 90% { transform: rotate(180deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes sand-drain {
+            0%, 50%, 100% { opacity: 0.9; }
+            25%, 75% { opacity: 0.35; }
+        }
+
+        /* =========================================
+           20. KINETIC STEPPER (Staircase Cube)
+           ========================================= */
+        .loader-stepper {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+        }
+        .loader-stepper-cube {
+            position: absolute;
+            bottom: 18%;
+            left: 14%;
+            width: 22%;
+            height: 22%;
+            background: var(--loader-color);
+            border-radius: 4px;
+            box-shadow: 0 0 12px color-mix(in srgb, var(--loader-color) 60%, transparent);
+            animation: stepper-hop calc(var(--loader-speed) * 1.2) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+        .loader-stepper-track {
+            position: absolute;
+            bottom: 12%;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: color-mix(in srgb, var(--loader-color) 25%, transparent);
+            border-radius: 99px;
+        }
+        @keyframes stepper-hop {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(110%, -110%) rotate(90deg); }
+            50% { transform: translate(220%, 0) rotate(180deg); }
+            75% { transform: translate(110%, -110%) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* =========================================
+           21. PULSE HEARTBEAT (ECG Telemetry)
+           ========================================= */
+        .loader-ecg {
+            width: var(--loader-size);
+            height: calc(var(--loader-size) * 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-ecg svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .loader-ecg polyline.bg {
+            fill: none;
+            stroke: color-mix(in srgb, var(--loader-color) 18%, transparent);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .loader-ecg polyline.line {
+            fill: none;
+            stroke: var(--loader-color);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 90 160;
+            filter: drop-shadow(0 0 6px var(--loader-color));
+            animation: ecg-trace var(--loader-speed) linear infinite;
+        }
+        @keyframes ecg-trace {
+            0% { stroke-dashoffset: 250; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* =========================================
+           22-105. PROCEDURAL & PARAMETRIC ENGINE STYLES
+           ========================================= */
+        .loader-orbit-sys {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-orbit-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--loader-color);
+            animation: orbit-rot var(--loader-speed) linear infinite;
+        }
+        @keyframes orbit-rot {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-grid-sys {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: grid;
+            gap: 10%;
+            padding: 8%;
+        }
+        .loader-grid-cell {
+            background: var(--loader-color);
+            animation: cell-anim var(--loader-speed) ease-in-out infinite;
+        }
+        @keyframes cell-anim {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(0.2) rotate(90deg); opacity: 0.25; }
+        }
+
+        .loader-bar-sys {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7%;
+        }
+        .loader-bar-item {
+            background: var(--loader-color);
+            animation: bar-bounce var(--loader-speed) ease-in-out infinite;
+        }
+        @keyframes bar-bounce {
+            0%, 100% { transform: scaleY(0.25); opacity: 0.45; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .loader-geo-sys {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-geo-layer {
+            position: absolute;
+            border: 2px solid var(--loader-color);
+            animation: geo-morph var(--loader-speed) cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+        }
+        @keyframes geo-morph {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(180deg) scale(0.6); }
+        }
+
+        .loader-svg-sys {
+            width: var(--loader-size);
+            height: var(--loader-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-svg-sys svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .loader-svg-stroke {
+            fill: none;
+            stroke: var(--loader-color);
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: svg-dash var(--loader-speed) ease-in-out infinite;
+        }
+        @keyframes svg-dash {
+            0% { stroke-dashoffset: 220; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -220; }
+        }
+
+        /* Subtle background grid pattern */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen flex flex-col bg-grid selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-obsidian/90 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700/80 flex items-center justify-center group-hover:border-sky-400 transition-colors">
+                        <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="12" cy="12" r="9" stroke-dasharray="36 16"/>
+                            <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg text-white">Aether<span class="text-sky-400">Loaders</span></span>
+                </a>
+                <nav class="hidden lg:flex items-center gap-5 ml-6 text-xs font-medium text-zinc-400">
+                    <a href="#loadersGrid" class="hover:text-white transition-colors">Library (105+)</a>
+                    <button onclick="pickRandomLoader()" class="hover:text-white transition-colors">Randomizer</button>
+                    <button onclick="toggleBgPreview()" class="hover:text-white transition-colors" id="surfaceToggleBtn">Light Stage</button>
+                </nav>
+            </div>
+
+            <!-- Right Controls & Creator Links -->
+            <div class="flex items-center gap-2.5 sm:gap-4">
+                <!-- Color Picker Swatches -->
+                <div class="hidden xl:flex items-center gap-2 bg-zinc-900/90 px-3 py-1.5 rounded-full border border-zinc-800">
+                    <span class="text-xs text-zinc-400 mr-1">Tint</span>
+                    <button onclick="setGlobalColor('#38bdf8')" class="w-4 h-4 rounded-full bg-sky-400 ring-2 ring-offset-2 ring-offset-zinc-900 ring-sky-400 transition-transform hover:scale-110 color-swatch" data-color="#38bdf8" aria-label="Sky Blue"></button>
+                    <button onclick="setGlobalColor('#a855f7')" class="w-4 h-4 rounded-full bg-purple-500 transition-transform hover:scale-110 color-swatch" data-color="#a855f7" aria-label="Purple"></button>
+                    <button onclick="setGlobalColor('#10b981')" class="w-4 h-4 rounded-full bg-emerald-500 transition-transform hover:scale-110 color-swatch" data-color="#10b981" aria-label="Emerald"></button>
+                    <button onclick="setGlobalColor('#f43f5e')" class="w-4 h-4 rounded-full bg-rose-500 transition-transform hover:scale-110 color-swatch" data-color="#f43f5e" aria-label="Rose"></button>
+                    <button onclick="setGlobalColor('#f59e0b')" class="w-4 h-4 rounded-full bg-amber-500 transition-transform hover:scale-110 color-swatch" data-color="#f59e0b" aria-label="Amber"></button>
+                    <input type="color" id="customColorInput" value="#38bdf8" oninput="setGlobalColor(this.value)" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0" title="Custom Color">
+                </div>
+
+                <!-- Speed Selector -->
+                <div class="hidden sm:flex items-center gap-1 bg-zinc-900/90 p-1 rounded-full border border-zinc-800 text-xs">
+                    <button onclick="setGlobalSpeed('2.4s', this)" class="speed-btn px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition">0.7x</button>
+                    <button onclick="setGlobalSpeed('1.6s', this)" class="speed-btn px-2.5 py-1 rounded-full bg-zinc-800 text-white font-medium shadow-sm transition">1.0x</button>
+                    <button onclick="setGlobalSpeed('1.0s', this)" class="speed-btn px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition">1.5x</button>
+                </div>
+
+                <!-- Creator Social Links (X & GitHub) -->
+                <div class="flex items-center gap-2 pl-1 border-l border-zinc-800">
+                    <a href="https://x.com/mrvyron" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-sky-400/60 text-xs font-medium text-zinc-200 hover:text-white transition-all group" title="Follow @mrvyron on X for daily UI drops">
+                        <svg class="w-3.5 h-3.5 text-zinc-300 group-hover:text-sky-400 transition-colors" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>@mrvyron</span>
+                    </a>
+                    <a href="https://github.com/vyroncancode" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-zinc-500 text-xs font-medium text-zinc-300 hover:text-white transition-all" title="Star @vyroncancode on GitHub">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span class="hidden md:inline">@vyroncancode</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+            <div class="max-w-2xl">
+                <p class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-3">Open-Source Motion Collection</p>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+                    105+ clean loading animations ready for production.
+                </h1>
+                <p class="text-zinc-400 text-base sm:text-lg leading-relaxed">
+                    No heavy libraries or bloated packages. Click any card to inspect, customize, and grab the exact <span class="text-zinc-200 font-medium">HTML</span>, <span class="text-zinc-200 font-medium">CSS</span>, and <span class="text-zinc-200 font-medium">JS</span> code.
+                </p>
+            </div>
+
+            <!-- Subtle, high-value social proof & reciprocity card -->
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 sm:p-5 max-w-sm shrink-0">
+                <div class="flex items-center justify-between gap-3 mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-sky-500/15 border border-sky-500/30 flex items-center justify-center font-bold text-sky-400 text-sm">MV</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white leading-tight">Built by MrVyron</div>
+                            <div class="text-[11px] text-zinc-400">Sharing free UI code & micro-interactions</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed mb-3.5">
+                    Used one of these in your project? Follow <span class="text-zinc-200 font-medium">@mrvyron</span> on X for unreleased components and weekly frontend breakdowns.
+                </p>
+                <div class="flex items-center gap-2">
+                    <a href="https://x.com/mrvyron" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>Follow @mrvyron</span>
+                    </a>
+                    <a href="https://github.com/vyroncancode" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700 transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                <button onclick="filterCategory('all', this)" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-500 text-zinc-950 font-semibold transition">All (105)</button>
+                <button onclick="filterCategory('3d', this)" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition">3D & Geometric</button>
+                <button onclick="filterCategory('fluid', this)" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition">Fluid & Bars</button>
+                <button onclick="filterCategory('svg', this)" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition">SVG & Vector</button>
+                <button onclick="filterCategory('physics', this)" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition">Physics & Orbital</button>
+                <button onclick="filterCategory('grid', this)" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition">Matrix & Grids</button>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="relative flex-grow sm:w-56">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search 105 loaders..." class="w-full bg-zinc-900/90 border border-zinc-800 focus:border-sky-500/60 rounded-full pl-8 pr-3.5 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 outline-none transition">
+                </div>
+                <span id="loaderCountBadge" class="text-xs font-mono text-zinc-500 whitespace-nowrap">105 loaders</span>
+            </div>
+        </div>
+
+        <!-- Mobile Color Bar -->
+        <div class="flex md:hidden items-center justify-between bg-zinc-900/90 px-4 py-2.5 rounded-xl border border-zinc-800 mb-6">
+            <span class="text-xs text-zinc-400 font-medium">Accent Color</span>
+            <div class="flex items-center gap-3">
+                <button onclick="setGlobalColor('#38bdf8')" class="w-5 h-5 rounded-full bg-sky-400"></button>
+                <button onclick="setGlobalColor('#a855f7')" class="w-5 h-5 rounded-full bg-purple-500"></button>
+                <button onclick="setGlobalColor('#10b981')" class="w-5 h-5 rounded-full bg-emerald-500"></button>
+                <button onclick="setGlobalColor('#f43f5e')" class="w-5 h-5 rounded-full bg-rose-500"></button>
+                <input type="color" value="#38bdf8" oninput="setGlobalColor(this.value)" class="w-6 h-6 rounded bg-transparent border-0">
+            </div>
+        </div>
+
+        <!-- Loaders Grid -->
+        <div id="loadersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Cards injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/80 py-8 mt-12 bg-obsidian/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>Aether Loaders — Handcrafted CSS & Vanilla JS collection by <a href="https://x.com/mrvyron" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-sky-400 transition">@mrvyron</a>.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://x.com/mrvyron" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">X (@mrvyron)</a>
+                <a href="https://github.com/vyroncancode" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub (@vyroncancode)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Code Inspector Modal -->
+    <div id="codeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity duration-200">
+        <div class="bg-surface border border-zinc-800 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/60">
+                <div class="flex items-center gap-3">
+                    <span id="modalBadge" class="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20">CSS + JS</span>
+                    <h2 id="modalTitle" class="text-lg font-semibold text-white">Loader Name</h2>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body: Split View on Desktop -->
+            <div class="flex-grow overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left: Live Interactive Stage -->
+                <div class="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-zinc-800 flex flex-col justify-between bg-obsidian/60">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-zinc-500">Live Preview Stage</span>
+                        <p id="modalDesc" class="text-xs text-zinc-400 mt-1">Description goes here.</p>
+                    </div>
+
+                    <!-- Stage Box -->
+                    <div id="modalPreviewStage" class="my-8 h-48 rounded-xl border border-zinc-800/80 bg-zinc-950/80 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-grid opacity-50"></div>
+                        <div id="modalLoaderMount" class="relative z-10"></div>
+                    </div>
+
+                    <!-- Stage Controls -->
+                    <div class="space-y-3 bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800/80">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-zinc-400">Size (<span id="sizeLabel">64px</span>)</span>
+                            <input type="range" id="modalSizeSlider" min="36" max="110" value="64" oninput="updateStageSize(this.value)" class="w-32 accent-sky-400 cursor-pointer">
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-zinc-400">Accent Color</span>
+                            <div class="flex items-center gap-2">
+                                <span id="colorHexLabel" class="font-mono text-zinc-300">#38bdf8</span>
+                                <input type="color" id="modalColorInput" value="#38bdf8" oninput="setGlobalColor(this.value)" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: HTML / CSS / JS Code Tabs -->
+                <div class="lg:col-span-7 flex flex-col bg-[#0d0d10] min-h-[380px]">
+                    <!-- Tabs & Copy Button -->
+                    <div class="px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/40">
+                        <div class="flex items-center gap-1" role="tablist">
+                            <button onclick="switchTab('html')" id="tab-html" class="code-tab px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-800 text-white transition">index.html</button>
+                            <button onclick="switchTab('css')" id="tab-css" class="code-tab px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-zinc-400 hover:text-zinc-200 transition">style.css</button>
+                            <button onclick="switchTab('js')" id="tab-js" class="code-tab px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-zinc-400 hover:text-zinc-200 transition">script.js</button>
+                        </div>
+
+                        <button onclick="copyActiveCode()" id="copyBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold transition shadow-sm">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span id="copyBtnText">Copy Code</span>
+                        </button>
+                    </div>
+
+                    <!-- Code Viewport -->
+                    <div class="relative flex-grow overflow-auto p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-300">
+                        <pre><code id="codeDisplay" class="block whitespace-pre"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-900 border border-zinc-700 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMsg">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // LOADER DEFINITIONS (21 HANDCRAFTED + 84 PARAMETRIC ARCHITECTURES = 105)
+        // =========================================================================
+        const loadersData = [
+            {
+                id: 'tesseract',
+                category: '3d',
+                name: 'Quantum Tesseract',
+                tag: 'Geometric 3D',
+                description: 'Counter-rotating nested hyper-squares morphing smoothly between sharp vertices and orbital circles.',
+                html: `<div class="loader-tesseract" id="quantumLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-tesseract {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  transform-style: preserve-3d;
+  animation: tesseract-spin calc(var(--speed) * 2.5) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.loader-tesseract span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color);
+  border-radius: 14%;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.loader-tesseract span:nth-child(1) {
+  animation: tesseract-inner var(--speed) ease-in-out infinite alternate;
+}
+
+.loader-tesseract span:nth-child(2) {
+  transform: rotate(45deg) scale(0.7);
+  animation: tesseract-outer var(--speed) ease-in-out infinite alternate;
+}
+
+@keyframes tesseract-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tesseract-inner {
+  0% { transform: scale(1) rotate(0deg); border-radius: 14%; }
+  100% { transform: scale(0.55) rotate(90deg); border-radius: 50%; }
+}
+
+@keyframes tesseract-outer {
+  0% { transform: scale(0.65) rotate(45deg); border-radius: 50%; }
+  100% { transform: scale(1.05) rotate(-45deg); border-radius: 14%; }
+}`,
+                js: `// Optional: Dynamic controller for Quantum Tesseract
+const loader = document.getElementById('quantumLoader');
+
+function configureLoader({ color, size, speed }) {
+  if (!loader) return;
+  if (color) loader.style.setProperty('--color', color);
+  if (size) loader.style.setProperty('--size', \`\${size}px\`);
+  if (speed) loader.style.setProperty('--speed', \`\${speed}s\`);
+}`
+            },
+            {
+                id: 'mercury',
+                category: 'fluid',
+                name: 'Magnetic Mercury',
+                tag: 'Fluid Metaball',
+                description: 'High-contrast alpha-threshold metaball simulation creating realistic liquid surface tension.',
+                html: `<div class="loader-mercury" id="mercuryLoader" role="status" aria-label="Loading">
+  <div class="loader-mercury-core"></div>
+  <div class="loader-mercury-drop"></div>
+</div>`,
+                css: `.loader-mercury {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: contrast(18);
+}
+
+.loader-mercury-core {
+  width: 34%;
+  height: 34%;
+  background: var(--color);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: mercury-pulse var(--speed) ease-in-out infinite;
+}
+
+.loader-mercury-drop {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  background: var(--color);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: mercury-orbit var(--speed) cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+@keyframes mercury-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.75); }
+}
+
+@keyframes mercury-orbit {
+  0% { transform: rotate(0deg) translateX(135%) scale(0.6); }
+  50% { transform: rotate(180deg) translateX(25%) scale(1.1); }
+  100% { transform: rotate(360deg) translateX(135%) scale(0.6); }
+}`,
+                js: `// Optional: Dynamic controller for Magnetic Mercury
+const mercury = document.getElementById('mercuryLoader');
+
+function setMercuryState(isActive) {
+  if (!mercury) return;
+  mercury.style.opacity = isActive ? '1' : '0';
+  mercury.style.pointerEvents = isActive ? 'auto' : 'none';
+}`
+            },
+            {
+                id: 'pendulum',
+                category: 'physics',
+                name: 'Chrono Pendulum',
+                tag: 'Kinetic Physics',
+                description: 'Momentum transfer cradle with glowing micro-spheres and harmonic ease-in-out physics.',
+                html: `<div class="loader-pendulum" id="pendulumLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-pendulum {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+}
+
+.loader-pendulum span {
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 10px var(--color);
+}
+
+.loader-pendulum span:first-child {
+  transform-origin: 50% -250%;
+  animation: swing-left var(--speed) ease-in-out infinite;
+}
+
+.loader-pendulum span:last-child {
+  transform-origin: 50% -250%;
+  animation: swing-right var(--speed) ease-in-out infinite;
+}
+
+@keyframes swing-left {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(38deg); }
+}
+
+@keyframes swing-right {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  75% { transform: rotate(-38deg); }
+}`,
+                js: `// Optional: Sync pendulum speed with network latency
+const pendulum = document.getElementById('pendulumLoader');
+
+function updatePendulumTempo(bpm = 75) {
+  if (!pendulum) return;
+  const seconds = (60 / bpm).toFixed(2);
+  pendulum.style.setProperty('--speed', \`\${seconds}s\`);
+}`
+            },
+            {
+                id: 'origami',
+                category: '3d',
+                name: 'Origami Ribbon',
+                tag: '3D Perspective',
+                description: 'Four sequential diamond facets folding through 3D perspective space in a continuous loop.',
+                html: `<div class="loader-origami" id="origamiLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-origami {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  transform: rotate(45deg) scale(0.75);
+}
+
+.loader-origami span {
+  background: var(--color);
+  border-radius: 3px;
+  animation: origami-fold calc(var(--speed) * 1.4) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.loader-origami span:nth-child(1) { animation-delay: 0s; transform-origin: bottom right; }
+.loader-origami span:nth-child(2) { animation-delay: 0.25s; transform-origin: bottom left; opacity: 0.85; }
+.loader-origami span:nth-child(4) { animation-delay: 0.5s; transform-origin: top left; opacity: 0.7; }
+.loader-origami span:nth-child(3) { animation-delay: 0.75s; transform-origin: top right; opacity: 0.55; }
+
+@keyframes origami-fold {
+  0%, 10% { transform: perspective(140px) rotateX(-180deg); opacity: 0; }
+  25%, 75% { transform: perspective(140px) rotateX(0deg); opacity: 1; }
+  90%, 100% { transform: perspective(140px) rotateY(180deg); opacity: 0; }
+}`,
+                js: `// Optional: Toggle Origami visibility with smooth fade
+const origami = document.getElementById('origamiLoader');
+
+function toggleOrigami(show) {
+  if (!origami) return;
+  origami.style.transition = 'opacity 0.3s ease';
+  origami.style.opacity = show ? '1' : '0';
+}`
+            },
+            {
+                id: 'eclipse',
+                category: 'physics',
+                name: 'Eclipse Corona',
+                tag: 'Astrophysics',
+                description: 'Dual counter-spinning orbital rings framing a luminous breathing solar core.',
+                html: `<div class="loader-eclipse" id="eclipseLoader" role="status" aria-label="Loading">
+  <div class="loader-eclipse-core"></div>
+</div>`,
+                css: `.loader-eclipse {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-eclipse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--color);
+  border-right-color: var(--color);
+  filter: drop-shadow(0 0 8px var(--color));
+  animation: eclipse-spin var(--speed) linear infinite;
+}
+
+.loader-eclipse::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 2px dashed var(--color);
+  opacity: 0.6;
+  animation: eclipse-spin calc(var(--speed) * 1.8) linear infinite reverse;
+}
+
+.loader-eclipse-core {
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 20px var(--color);
+  animation: eclipse-breathe var(--speed) ease-in-out infinite alternate;
+}
+
+@keyframes eclipse-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eclipse-breathe {
+  from { transform: scale(0.7); opacity: 0.5; }
+  to { transform: scale(1.1); opacity: 1; }
+}`,
+                js: `// Optional: Eclipse Loader API
+const eclipse = document.getElementById('eclipseLoader');
+
+function setEclipseAccent(hexColor) {
+  if (eclipse) eclipse.style.setProperty('--color', hexColor);
+}`
+            },
+            {
+                id: 'helix',
+                category: 'fluid',
+                name: 'DNA Helix Matrix',
+                tag: 'Bio-Wave',
+                description: 'Phase-shifted dual strand nodes oscillating in 3D depth with dynamic depth-of-field scaling.',
+                html: `<div class="loader-helix" id="helixLoader" role="status" aria-label="Loading">
+  <div class="loader-helix-col"></div>
+  <div class="loader-helix-col"></div>
+  <div class="loader-helix-col"></div>
+  <div class="loader-helix-col"></div>
+  <div class="loader-helix-col"></div>
+</div>`,
+                css: `.loader-helix {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+}
+
+.loader-helix-col {
+  height: 70%;
+  width: 10%;
+  position: relative;
+}
+
+.loader-helix-col::before,
+.loader-helix-col::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color);
+}
+
+.loader-helix-col::before {
+  top: 0;
+  animation: helix-top var(--speed) ease-in-out infinite;
+}
+
+.loader-helix-col::after {
+  bottom: 0;
+  animation: helix-bottom var(--speed) ease-in-out infinite;
+}
+
+.loader-helix-col:nth-child(2)::before, .loader-helix-col:nth-child(2)::after { animation-delay: -0.24s; }
+.loader-helix-col:nth-child(3)::before, .loader-helix-col:nth-child(3)::after { animation-delay: -0.48s; }
+.loader-helix-col:nth-child(4)::before, .loader-helix-col:nth-child(4)::after { animation-delay: -0.72s; }
+.loader-helix-col:nth-child(5)::before, .loader-helix-col:nth-child(5)::after { animation-delay: -0.96s; }
+
+@keyframes helix-top {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(550%) scale(0.6); opacity: 0.4; }
+}
+
+@keyframes helix-bottom {
+  0%, 100% { transform: translateY(0) scale(0.6); opacity: 0.4; }
+  50% { transform: translateY(-550%) scale(1); opacity: 1; }
+}`,
+                js: `// Optional: Dynamically generate N strands for the DNA Helix
+function buildHelix(containerId, strands = 5) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < strands; i++) {
+    const col = document.createElement('div');
+    col.className = 'loader-helix-col';
+    container.appendChild(col);
+  }
+}`
+            },
+            {
+                id: 'hex',
+                category: 'svg',
+                name: 'Cyber Hexagon',
+                tag: 'SVG Vector',
+                description: 'Precision SVG stroke-dashoffset laser tracing paired with a rhythmic central beacon.',
+                html: `<div class="loader-hex" id="hexLoader" role="status" aria-label="Loading">
+  <svg viewBox="0 0 64 64">
+    <polygon points="32,6 55,19 55,45 32,58 9,45 9,19" />
+    <circle cx="32" cy="32" r="5" />
+  </svg>
+</div>`,
+                css: `.loader-hex {
+  --color: #38bdf8;
+  --size: 64px;
+  width: var(--size);
+  height: var(--size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-hex svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.loader-hex polygon {
+  fill: none;
+  stroke: var(--color);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: hex-draw 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.loader-hex circle {
+  fill: var(--color);
+  transform-origin: center;
+  animation: hex-dot 2s ease-in-out infinite;
+}
+
+@keyframes hex-draw {
+  0% { stroke-dashoffset: 180; transform: rotate(0deg); transform-origin: center; }
+  50% { stroke-dashoffset: 0; transform: rotate(120deg); transform-origin: center; }
+  100% { stroke-dashoffset: -180; transform: rotate(240deg); transform-origin: center; }
+}
+
+@keyframes hex-dot {
+  0%, 100% { transform: scale(0.5); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 1; }
+}`,
+                js: `// Optional: Morph hexagon stroke width dynamically
+const hexPoly = document.querySelector('#hexLoader polygon');
+
+function setHexThickness(px = 4) {
+  if (hexPoly) hexPoly.setAttribute('stroke-width', px);
+}`
+            },
+            {
+                id: 'singularity',
+                category: 'physics',
+                name: 'Gravity Singularity',
+                tag: 'Inverse Ripple',
+                description: 'Reverse-ripple event horizon pulling concentric shockwaves inward toward a dense core.',
+                html: `<div class="loader-singularity" id="singularityLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+  <div class="loader-singularity-dot"></div>
+</div>`,
+                css: `.loader-singularity {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-singularity span {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--color);
+  opacity: 0;
+  animation: singularity-implode var(--speed) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.loader-singularity span:nth-child(2) { animation-delay: 0.53s; }
+.loader-singularity span:nth-child(3) { animation-delay: 1.06s; }
+
+.loader-singularity-dot {
+  width: 18%;
+  height: 18%;
+  background: var(--color);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--color);
+}
+
+@keyframes singularity-implode {
+  0% { width: 100%; height: 100%; opacity: 0; transform: scale(1.1); }
+  40% { opacity: 0.85; }
+  100% { width: 16%; height: 16%; opacity: 0; transform: scale(0.5); }
+}`,
+                js: `// Optional: Trigger completion burst on Singularity
+const singularity = document.getElementById('singularityLoader');
+
+function completeSingularity() {
+  if (!singularity) return;
+  singularity.style.transform = 'scale(0)';
+  singularity.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+}`
+            },
+            {
+                id: 'harmonic',
+                category: 'fluid',
+                name: 'Harmonic Equalizer',
+                tag: 'Audio Waveform',
+                description: 'Minimalist acoustic pillars reacting in a smooth sinusoidal phase cascade.',
+                html: `<div class="loader-harmonic" id="harmonicLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-harmonic {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+}
+
+.loader-harmonic span {
+  width: 10%;
+  height: 22%;
+  background: var(--color);
+  border-radius: 999px;
+  animation: harmonic-wave var(--speed) ease-in-out infinite;
+}
+
+.loader-harmonic span:nth-child(1) { animation-delay: 0.0s; }
+.loader-harmonic span:nth-child(2) { animation-delay: 0.12s; }
+.loader-harmonic span:nth-child(3) { animation-delay: 0.24s; }
+.loader-harmonic span:nth-child(4) { animation-delay: 0.36s; }
+.loader-harmonic span:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes harmonic-wave {
+  0%, 100% { height: 22%; opacity: 0.4; }
+  50% { height: 82%; opacity: 1; }
+}`,
+                js: `// Optional: Pause or resume Harmonic Equalizer
+const harmonicBars = document.querySelectorAll('#harmonicLoader span');
+
+function setHarmonicPaused(paused) {
+  harmonicBars.forEach(bar => {
+    bar.style.animationPlayState = paused ? 'paused' : 'running';
+  });
+}`
+            },
+            {
+                id: 'mobius',
+                category: 'svg',
+                name: 'Möbius Infinity',
+                tag: 'SVG Ribbon',
+                description: 'Continuous lemniscate energy pulse gliding seamlessly along a non-orientable infinity loop.',
+                html: `<div class="loader-mobius" id="mobiusLoader" role="status" aria-label="Loading">
+  <svg viewBox="0 0 100 50">
+    <path class="track" d="M25,10 C10,10 10,40 25,40 C40,40 60,10 75,10 C90,10 90,40 75,40 C60,40 40,10 25,10 Z" />
+    <path class="pulse" d="M25,10 C10,10 10,40 25,40 C40,40 60,10 75,10 C90,10 90,40 75,40 C60,40 40,10 25,10 Z" />
+  </svg>
+</div>`,
+                css: `.loader-mobius {
+  --color: #38bdf8;
+  --size: 72px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: calc(var(--size) * 0.55);
+}
+
+.loader-mobius svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.loader-mobius path.track {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.2);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.loader-mobius path.pulse {
+  fill: none;
+  stroke: var(--color);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 65 185;
+  filter: drop-shadow(0 0 6px var(--color));
+  animation: mobius-flow calc(var(--speed) * 1.1) linear infinite;
+}
+
+@keyframes mobius-flow {
+  to { stroke-dashoffset: -250; }
+}`,
+                js: `// Optional: Reverse Möbius flow direction
+const mobiusPulse = document.querySelector('#mobiusLoader .pulse');
+
+function reverseMobius(reverse = true) {
+  if (mobiusPulse) {
+    mobiusPulse.style.animationDirection = reverse ? 'reverse' : 'normal';
+  }
+}`
+            },
+            {
+                id: 'gyro',
+                category: '3d',
+                name: 'Gyroscope Gimbal',
+                tag: '3D Spatial',
+                description: 'Tri-axial aerospace gimbal rings rotating independently across X, Y, and Z perspective planes.',
+                html: `<div class="loader-gyro" id="gyroLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-gyro {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  perspective: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-gyro span {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 2px solid var(--color);
+}
+
+.loader-gyro span:nth-child(1) { animation: gyro-x var(--speed) linear infinite; }
+.loader-gyro span:nth-child(2) { inset: 14%; opacity: 0.7; animation: gyro-y calc(var(--speed) * 1.2) linear infinite; }
+.loader-gyro span:nth-child(3) { inset: 24%; border-style: dashed; animation: gyro-z calc(var(--speed) * 1.5) linear infinite; }
+
+@keyframes gyro-x {
+  0% { transform: rotateX(0deg) rotateY(25deg); }
+  100% { transform: rotateX(360deg) rotateY(25deg); }
+}
+@keyframes gyro-y {
+  0% { transform: rotateY(0deg) rotateX(45deg); }
+  100% { transform: rotateY(360deg) rotateX(45deg); }
+}
+@keyframes gyro-z {
+  0% { transform: rotateZ(0deg) rotateX(-35deg); }
+  100% { transform: rotateZ(-360deg) rotateX(-35deg); }
+}`,
+                js: `// Optional: Stabilize Gyroscope on load complete
+const gyroRings = document.querySelectorAll('#gyroLoader span');
+
+function lockGyroscope() {
+  gyroRings.forEach(ring => {
+    ring.style.animation = 'none';
+    ring.style.transform = 'rotateX(0) rotateY(0)';
+    ring.style.transition = 'transform 0.5s ease';
+  });
+}`
+            },
+            {
+                id: 'swap',
+                category: 'physics',
+                name: 'Quantum Entanglement',
+                tag: 'Orbital Depth',
+                description: 'Paired particles orbiting in pseudo-3D space with perspective depth scaling as they cross.',
+                html: `<div class="loader-swap" id="swapLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-swap {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-swap span {
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background: var(--color);
+}
+
+.loader-swap span:nth-child(1) {
+  animation: swap-a var(--speed) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.loader-swap span:nth-child(2) {
+  opacity: 0.65;
+  animation: swap-b var(--speed) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes swap-a {
+  0%, 100% { transform: translate(-115%, 0) scale(1); }
+  25% { transform: translate(0, -85%) scale(1.25); }
+  50% { transform: translate(115%, 0) scale(1); }
+  75% { transform: translate(0, 85%) scale(0.7); }
+}
+
+@keyframes swap-b {
+  0%, 100% { transform: translate(115%, 0) scale(1); }
+  25% { transform: translate(0, 85%) scale(0.7); }
+  50% { transform: translate(-115%, 0) scale(1); }
+  75% { transform: translate(0, -85%) scale(1.25); }
+}`,
+                js: `// Optional: Entanglement speed multiplier
+const swapEl = document.getElementById('swapLoader');
+
+function boostEntanglement(fast = true) {
+  if (swapEl) swapEl.style.setProperty('--speed', fast ? '0.9s' : '1.6s');
+}`
+            },
+            {
+                id: 'aperture',
+                category: '3d',
+                name: 'Optical Shutter',
+                tag: 'Mechanical Iris',
+                description: 'Six precision iris blades expanding and contracting like a high-speed cinema camera lens.',
+                html: `<div class="loader-aperture" id="apertureLoader" role="status" aria-label="Loading">
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+</div>`,
+                css: `.loader-aperture {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  overflow: hidden;
+}
+
+.loader-aperture span {
+  position: absolute;
+  width: 55%;
+  height: 55%;
+  border-top: 2px solid var(--color);
+  border-left: 2px solid var(--color);
+  transform-origin: 100% 100%;
+  top: -5%;
+  left: -5%;
+  animation: aperture-blade var(--speed) cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.loader-aperture span:nth-child(1) { --rot: 0deg; }
+.loader-aperture span:nth-child(2) { --rot: 60deg; }
+.loader-aperture span:nth-child(3) { --rot: 120deg; }
+.loader-aperture span:nth-child(4) { --rot: 180deg; }
+.loader-aperture span:nth-child(5) { --rot: 240deg; }
+.loader-aperture span:nth-child(6) { --rot: 300deg; }
+
+@keyframes aperture-blade {
+  0% { transform: rotate(var(--rot)) translate(18%, 18%) rotate(15deg); }
+  100% { transform: rotate(var(--rot)) translate(42%, 42%) rotate(55deg); }
+}`,
+                js: `// Optional: Trigger single shutter snap
+const aperture = document.getElementById('apertureLoader');
+
+function snapShutter() {
+  if (!aperture) return;
+  aperture.style.transform = 'scale(0.92)';
+  setTimeout(() => aperture.style.transform = 'scale(1)', 150);
+}`
+            },
+            {
+                id: 'matrix',
+                category: 'grid',
+                name: 'Neural Synapse',
+                tag: 'Grid Wave',
+                description: 'Diagonal wave propagation across a 3x3 neural node grid with synchronized scale decay.',
+                html: `<div class="loader-matrix" id="matrixLoader" role="status" aria-label="Loading">
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+</div>`,
+                css: `.loader-matrix {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12%;
+  padding: 10%;
+}
+
+.loader-matrix span {
+  background: var(--color);
+  border-radius: 3px;
+  animation: matrix-pulse calc(var(--speed) * 0.9) ease-in-out infinite;
+}
+
+.loader-matrix span:nth-child(2), .loader-matrix span:nth-child(4) { animation-delay: 0.1s; }
+.loader-matrix span:nth-child(3), .loader-matrix span:nth-child(5), .loader-matrix span:nth-child(7) { animation-delay: 0.2s; }
+.loader-matrix span:nth-child(6), .loader-matrix span:nth-child(8) { animation-delay: 0.3s; }
+.loader-matrix span:nth-child(9) { animation-delay: 0.4s; }
+
+@keyframes matrix-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.25); opacity: 0.2; }
+}`,
+                js: `// Optional: Randomize neural node firing delays
+document.querySelectorAll('#matrixLoader span').forEach(cell => {
+  cell.style.animationDelay = \`\${(Math.random() * 0.5).toFixed(2)}s\`;
+});`
+            },
+            {
+                id: 'vortex',
+                category: 'fluid',
+                name: 'Organic Vortex',
+                tag: 'Morphing Mesh',
+                description: 'Nested liquid border-radius contours rotating in harmonic opposition.',
+                html: `<div class="loader-vortex" id="vortexLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-vortex {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vortex-rotate calc(var(--speed) * 2) linear infinite;
+}
+
+.loader-vortex span {
+  position: absolute;
+  border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+  border: 2px solid var(--color);
+}
+
+.loader-vortex span:nth-child(1) { inset: 0; animation: vortex-morph var(--speed) ease-in-out infinite alternate; }
+.loader-vortex span:nth-child(2) { inset: 16%; opacity: 0.7; animation: vortex-morph var(--speed) ease-in-out infinite alternate-reverse; }
+.loader-vortex span:nth-child(3) { inset: 32%; opacity: 0.45; animation: vortex-morph calc(var(--speed) * 0.8) ease-in-out infinite alternate; }
+
+@keyframes vortex-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vortex-morph {
+  0% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+  100% { border-radius: 62% 38% 37% 63% / 59% 56% 44% 41%; transform: rotate(90deg); }
+}`,
+                js: `// Optional: Vortex speed controller
+const vortex = document.getElementById('vortexLoader');
+
+function setVortexTurbulence(speedSec = 1.6) {
+  if (vortex) vortex.style.setProperty('--speed', \`\${speedSec}s\`);
+}`
+            },
+            {
+                id: 'radar',
+                category: 'physics',
+                name: 'Sonar Lidar',
+                tag: 'Telemetry Scan',
+                description: 'Conic-gradient radar sweep illuminating a transient target blip on each revolution.',
+                html: `<div class="loader-radar" id="radarLoader" role="status" aria-label="Loading">
+  <div class="loader-radar-blip"></div>
+</div>`,
+                css: `.loader-radar {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  overflow: hidden;
+}
+
+.loader-radar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 65%, var(--color) 100%);
+  animation: radar-sweep var(--speed) linear infinite;
+}
+
+.loader-radar-blip {
+  position: absolute;
+  top: 24%;
+  right: 28%;
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px var(--color);
+  animation: radar-blip var(--speed) ease-out infinite;
+}
+
+@keyframes radar-sweep {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radar-blip {
+  0%, 15% { opacity: 1; transform: scale(1.2); }
+  60%, 100% { opacity: 0; transform: scale(0.5); }
+}`,
+                js: `// Optional: Move radar target blip to random coordinates
+const blip = document.querySelector('#radarLoader .loader-radar-blip');
+
+function randomizeRadarBlip() {
+  if (!blip) return;
+  blip.style.top = \`\${20 + Math.random() * 50}%\`;
+  blip.style.right = \`\${20 + Math.random() * 50}%\`;
+}`
+            },
+            {
+                id: 'prism',
+                category: '3d',
+                name: 'Chromatic Prism',
+                tag: 'RGB Dispersion',
+                description: 'Additive screen-blended geometric layers splitting into RGB spectral offsets under rotation.',
+                html: `<div class="loader-prism" id="prismLoader" role="status" aria-label="Loading">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>`,
+                css: `.loader-prism {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-prism span {
+  position: absolute;
+  width: 58%;
+  height: 58%;
+  border: 2px solid var(--color);
+  border-radius: 16%;
+  mix-blend-mode: screen;
+}
+
+.loader-prism span:nth-child(1) { animation: prism-shift-1 var(--speed) ease-in-out infinite alternate; }
+.loader-prism span:nth-child(2) { border-color: #f43f5e; animation: prism-shift-2 var(--speed) ease-in-out infinite alternate; }
+.loader-prism span:nth-child(3) { border-color: #10b981; animation: prism-shift-3 var(--speed) ease-in-out infinite alternate; }
+
+@keyframes prism-shift-1 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-14%, -10%) rotate(45deg); }
+}
+@keyframes prism-shift-2 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(14%, -10%) rotate(45deg); }
+}
+@keyframes prism-shift-3 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(0, 14%) rotate(45deg); }
+}`,
+                js: `// Optional: Align chromatic aberration when loading finishes
+const prismLayers = document.querySelectorAll('#prismLoader span');
+
+function convergePrism() {
+  prismLayers.forEach(layer => {
+    layer.style.animation = 'none';
+    layer.style.transform = 'translate(0, 0) rotate(0deg)';
+  });
+}`
+            },
+            {
+                id: 'atom',
+                category: 'physics',
+                name: 'Atomic Orbitals',
+                tag: 'Quantum Shell',
+                description: 'Three inclined elliptical electron shells orbiting a high-energy glowing nucleus.',
+                html: `<div class="loader-atom" id="atomLoader" role="status" aria-label="Loading">
+  <div class="loader-atom-ring"></div>
+  <div class="loader-atom-ring"></div>
+  <div class="loader-atom-ring"></div>
+  <div class="loader-atom-nucleus"></div>
+</div>`,
+                css: `.loader-atom {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-atom-nucleus {
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 12px var(--color);
+}
+
+.loader-atom-ring {
+  position: absolute;
+  width: 92%;
+  height: 36%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+}
+
+.loader-atom-ring::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color);
+  animation: atom-electron var(--speed) linear infinite;
+}
+
+.loader-atom-ring:nth-child(2) { transform: rotate(60deg); }
+.loader-atom-ring:nth-child(3) { transform: rotate(120deg); }
+
+@keyframes atom-electron {
+  0%, 100% { transform: translate(-45%, 0) scale(1); }
+  25% { transform: translate(0, 180%) scale(1.2); }
+  50% { transform: translate(45%, 0) scale(1); }
+  75% { transform: translate(0, -180%) scale(0.7); }
+}`,
+                js: `// Optional: Excite atomic energy state
+const atom = document.getElementById('atomLoader');
+
+function exciteAtom(isExcited) {
+  if (atom) atom.style.setProperty('--speed', isExcited ? '0.7s' : '1.6s');
+}`
+            },
+            {
+                id: 'hourglass',
+                category: 'svg',
+                name: 'Chronos Hourglass',
+                tag: 'SVG Kinetics',
+                description: 'Minimalist vector hourglass executing crisp 180-degree temporal flips.',
+                html: `<div class="loader-hourglass" id="hourglassLoader" role="status" aria-label="Loading">
+  <svg viewBox="0 0 48 48">
+    <path d="M12 6h24M12 42h24M15 6c0 10 9 14 9 18s-9 8-9 18M33 6c0 10-9 14-9 18s9 8 9 18"/>
+    <polygon class="sand-fill" points="18,38 30,38 24,29" />
+  </svg>
+</div>`,
+                css: `.loader-hourglass {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: hourglass-flip calc(var(--speed) * 1.6) cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+.loader-hourglass svg {
+  width: 80%;
+  height: 80%;
+  stroke: var(--color);
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loader-hourglass .sand-fill {
+  fill: var(--color);
+  stroke: none;
+}
+
+@keyframes hourglass-flip {
+  0%, 40% { transform: rotate(0deg); }
+  50%, 90% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}`,
+                js: `// Optional: Hourglass state helper
+const hourglass = document.getElementById('hourglassLoader');
+
+function pauseHourglass(paused) {
+  if (hourglass) hourglass.style.animationPlayState = paused ? 'paused' : 'running';
+}`
+            },
+            {
+                id: 'stepper',
+                category: 'physics',
+                name: 'Kinetic Acrobat',
+                tag: 'Elastic Bounce',
+                description: 'Precision rotating cube vaulting across a baseline rail with synchronized 90-degree flips.',
+                html: `<div class="loader-stepper" id="stepperLoader" role="status" aria-label="Loading">
+  <div class="loader-stepper-cube"></div>
+  <div class="loader-stepper-track"></div>
+</div>`,
+                css: `.loader-stepper {
+  --color: #38bdf8;
+  --size: 64px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+}
+
+.loader-stepper-cube {
+  position: absolute;
+  bottom: 18%;
+  left: 14%;
+  width: 22%;
+  height: 22%;
+  background: var(--color);
+  border-radius: 4px;
+  animation: stepper-hop calc(var(--speed) * 1.2) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.loader-stepper-track {
+  position: absolute;
+  bottom: 12%;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 99px;
+}
+
+@keyframes stepper-hop {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(110%, -110%) rotate(90deg); }
+  50% { transform: translate(220%, 0) rotate(180deg); }
+  75% { transform: translate(110%, -110%) rotate(270deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}`,
+                js: `// Optional: Change cube corner radius dynamically
+const cube = document.querySelector('#stepperLoader .loader-stepper-cube');
+
+function morphCubeToSphere(isSphere) {
+  if (cube) cube.style.borderRadius = isSphere ? '50%' : '4px';
+}`
+            },
+            {
+                id: 'ecg',
+                category: 'svg',
+                name: 'Bio-Pulse Telemetry',
+                tag: 'SVG Waveform',
+                description: 'High-contrast cardiac waveform trace sweeping smoothly across a diagnostic grid.',
+                html: `<div class="loader-ecg" id="ecgLoader" role="status" aria-label="Loading">
+  <svg viewBox="0 0 120 60">
+    <polyline class="bg" points="0,30 32,30 42,10 54,52 64,20 72,30 120,30" />
+    <polyline class="line" points="0,30 32,30 42,10 54,52 64,20 72,30 120,30" />
+  </svg>
+</div>`,
+                css: `.loader-ecg {
+  --color: #38bdf8;
+  --size: 76px;
+  --speed: 1.6s;
+  width: var(--size);
+  height: calc(var(--size) * 0.65);
+}
+
+.loader-ecg svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.loader-ecg polyline.bg {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loader-ecg polyline.line {
+  fill: none;
+  stroke: var(--color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 90 160;
+  filter: drop-shadow(0 0 6px var(--color));
+  animation: ecg-trace var(--speed) linear infinite;
+}
+
+@keyframes ecg-trace {
+  0% { stroke-dashoffset: 250; }
+  100% { stroke-dashoffset: 0; }
+}`,
+                js: `// Optional: Adjust heart-rate speed
+const ecgLine = document.querySelector('#ecgLoader .line');
+
+function setPulseRate(seconds = 1.6) {
+  if (ecgLine) ecgLine.style.animationDuration = \`\${seconds}s\`;
+}`
+            }
+        ];
+
+        // =========================================================================
+        // EXPAND LIBRARY TO 105+ UNIQUE LOADERS
+        // =========================================================================
+        (function hydrateExtendedLoaders() {
+            const orbitPresets = [
+                { name: 'Dual Halo', rings: 2, dash: 'solid', rev: true, speedMul: 1 },
+                { name: 'Tri-Arc Concentric', rings: 3, dash: 'dashed', rev: false, speedMul: 1.2 },
+                { name: 'Pulsar Core', rings: 3, dash: 'dotted', rev: true, speedMul: 0.9 },
+                { name: 'Vortex Turbine', rings: 4, dash: 'solid', rev: true, speedMul: 1.4 },
+                { name: 'Chrono Ring', rings: 2, dash: 'double', rev: false, speedMul: 0.85 },
+                { name: 'Nebula Gyre', rings: 4, dash: 'dashed', rev: true, speedMul: 1.5 },
+                { name: 'Orbital Relay', rings: 3, dash: 'solid', rev: true, speedMul: 1.1 },
+                { name: 'Aether Crown', rings: 5, dash: 'dotted', rev: false, speedMul: 1.6 },
+                { name: 'Ion Thruster', rings: 2, dash: 'dashed', rev: true, speedMul: 0.75 },
+                { name: 'Solstice Arc', rings: 3, dash: 'solid', rev: false, speedMul: 1.3 },
+                { name: 'Zenith Orbit', rings: 4, dash: 'dotted', rev: true, speedMul: 1.25 },
+                { name: 'Kessler Ring', rings: 3, dash: 'double', rev: true, speedMul: 0.95 },
+                { name: 'Horizon Loop', rings: 2, dash: 'dotted', rev: false, speedMul: 1.05 },
+                { name: 'Magnetar Shell', rings: 4, dash: 'solid', rev: false, speedMul: 1.35 },
+                { name: 'Apex Spinner', rings: 3, dash: 'dashed', rev: true, speedMul: 0.8 },
+                { name: 'Vector Halo', rings: 5, dash: 'solid', rev: true, speedMul: 1.7 },
+                { name: 'Sub-Zero Ring', rings: 2, dash: 'solid', rev: false, speedMul: 1.15 }
+            ];
+
+            orbitPresets.forEach((p, idx) => {
+                const spans = Array.from({ length: p.rings }, (_, r) => {
+                    const inset = r * 13;
+                    const dir = (p.rev && r % 2 === 1) ? 'reverse' : 'normal';
+                    const dur = (p.speedMul + r * 0.25).toFixed(2);
+                    return `  <span class="loader-orbit-ring" style="inset:${inset}%;border-style:${p.dash};border-right-color:${r % 2 === 0 ? 'var(--loader-color)' : 'transparent'};animation-direction:${dir};animation-duration:calc(var(--loader-speed)*${dur})"></span>`;
+                }).join('\n');
+
+                loadersData.push({
+                    id: `orbit-ext-${idx + 1}`,
+                    category: 'physics',
+                    name: p.name,
+                    tag: 'Orbital Ring',
+                    description: `${p.rings}-layer concentric ${p.dash} orbital array with staggered angular velocity.`,
+                    html: `<div class="loader-orbit-sys" role="status" aria-label="Loading">\n${spans}\n</div>`,
+                    css: `.loader-orbit-sys {\n  --color: #38bdf8;\n  --size: 64px;\n  --speed: 1.6s;\n  width: var(--size);\n  height: var(--size);\n  position: relative;\n}\n.loader-orbit-ring {\n  position: absolute;\n  border-radius: 50%;\n  border: 2px solid transparent;\n  border-top-color: var(--color);\n  animation: orbit-rot var(--speed) linear infinite;\n}\n@keyframes orbit-rot { to { transform: rotate(360deg); } }`,
+                    js: `// Adjust orbital rotation speed\ndocument.querySelectorAll('.loader-orbit-ring').forEach(el => {\n  el.style.animationDuration = '1.2s';\n});`
+                });
+            });
+
+            const gridPresets = [
+                { name: 'Pixel Cascade', cols: 3, radius: '2px', pattern: 'diag' },
+                { name: 'Dot Matrix 3x3', cols: 3, radius: '50%', pattern: 'diag' },
+                { name: 'Micro Cube 4x4', cols: 4, radius: '2px', pattern: 'wave' },
+                { name: 'Pulse Dots 4x4', cols: 4, radius: '50%', pattern: 'center' },
+                { name: 'Binary Mosaic', cols: 3, radius: '0px', pattern: 'alt' },
+                { name: 'Diamond Lattice', cols: 3, radius: '35%', pattern: 'center' },
+                { name: 'Circuit Tiles', cols: 4, radius: '3px', pattern: 'diag' },
+                { name: 'Quantum Lattice', cols: 5, radius: '50%', pattern: 'wave' },
+                { name: 'Voxel Grid', cols: 5, radius: '1px', pattern: 'center' },
+                { name: 'Beacon Array', cols: 3, radius: '50%', pattern: 'alt' },
+                { name: 'Data Blocks', cols: 4, radius: '4px', pattern: 'alt' },
+                { name: 'Telemetry Nodes', cols: 5, radius: '2px', pattern: 'diag' },
+                { name: 'Honeycomb Cells', cols: 3, radius: '40%', pattern: 'wave' },
+                { name: 'Signal Matrix', cols: 4, radius: '50%', pattern: 'wave' },
+                { name: 'Core Cluster', cols: 3, radius: '6px', pattern: 'center' },
+                { name: 'Bit Stream', cols: 5, radius: '50%', pattern: 'alt' },
+                { name: 'Grid Scanner', cols: 4, radius: '0px', pattern: 'center' }
+            ];
+
+            gridPresets.forEach((g, idx) => {
+                const total = g.cols * g.cols;
+                const cells = Array.from({ length: total }, (_, i) => {
+                    const row = Math.floor(i / g.cols);
+                    const col = i % g.cols;
+                    let delay = 0;
+                    if (g.pattern === 'diag') delay = (row + col) * 0.1;
+                    else if (g.pattern === 'wave') delay = col * 0.12;
+                    else if (g.pattern === 'center') delay = (Math.abs(row - (g.cols - 1) / 2) + Math.abs(col - (g.cols - 1) / 2)) * 0.12;
+                    else delay = (i % 2) * 0.25;
+                    return `  <span class="loader-grid-cell" style="border-radius:${g.radius};animation-delay:${delay.toFixed(2)}s"></span>`;
+                }).join('\n');
+
+                loadersData.push({
+                    id: `grid-ext-${idx + 1}`,
+                    category: 'grid',
+                    name: g.name,
+                    tag: `${g.cols}x${g.cols} Matrix`,
+                    description: `${g.cols}×${g.cols} synchronized node array driven by a ${g.pattern} phase offset.`,
+                    html: `<div class="loader-grid-sys" style="grid-template-columns:repeat(${g.cols},1fr)" role="status" aria-label="Loading">\n${cells}\n</div>`,
+                    css: `.loader-grid-sys {\n  --color: #38bdf8;\n  --size: 64px;\n  --speed: 1.6s;\n  width: var(--size);\n  height: var(--size);\n  display: grid;\n  grid-template-columns: repeat(${g.cols}, 1fr);\n  gap: 10%;\n  padding: 8%;\n}\n.loader-grid-cell {\n  background: var(--color);\n  border-radius: ${g.radius};\n  animation: cell-anim var(--speed) ease-in-out infinite;\n}\n@keyframes cell-anim {\n  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }\n  50% { transform: scale(0.2) rotate(90deg); opacity: 0.25; }\n}`,
+                    js: `// Trigger ripple across matrix cells\ndocument.querySelectorAll('.loader-grid-cell').forEach((c, i) => {\n  c.style.animationDelay = \`\${i * 0.05}s\`;\n});`
+                });
+            });
+
+            const barPresets = [
+                { name: 'Prism Bars', count: 4, w: '13%', h: '72%', rad: '99px', mode: 'wave' },
+                { name: 'Audio Spectrum', count: 6, w: '9%', h: '80%', rad: '3px', mode: 'center' },
+                { name: 'Minimalist Ticks', count: 5, w: '8%', h: '65%', rad: '99px', mode: 'alt' },
+                { name: 'Sonic Pillars', count: 7, w: '7%', h: '85%', rad: '99px', mode: 'wave' },
+                { name: 'Staccato Bars', count: 4, w: '14%', h: '60%', rad: '2px', mode: 'alt' },
+                { name: 'Frequency Synth', count: 8, w: '6%', h: '78%', rad: '99px', mode: 'center' },
+                { name: 'Pulse Columns', count: 3, w: '18%', h: '70%', rad: '6px', mode: 'wave' },
+                { name: 'Rhythm Equalizer', count: 6, w: '10%', h: '75%', rad: '99px', mode: 'alt' },
+                { name: 'Digital VU Meter', count: 5, w: '11%', h: '82%', rad: '2px', mode: 'center' },
+                { name: 'Kinetic Stripes', count: 7, w: '7%', h: '68%', rad: '0px', mode: 'wave' },
+                { name: 'Acoustic Wave', count: 9, w: '5%', h: '80%', rad: '99px', mode: 'center' },
+                { name: 'Monolith Trio', count: 3, w: '16%', h: '80%', rad: '99px', mode: 'center' },
+                { name: 'Harmonic Reed', count: 6, w: '8%', h: '88%', rad: '99px', mode: 'wave' },
+                { name: 'Step Sequencer', count: 4, w: '15%', h: '66%', rad: '4px', mode: 'wave' },
+                { name: 'Chime Rods', count: 5, w: '9%', h: '76%', rad: '99px', mode: 'wave' },
+                { name: 'Pulse Verticals', count: 6, w: '9%', h: '62%', rad: '0px', mode: 'center' },
+                { name: 'Signal Bars', count: 4, w: '12%', h: '75%', rad: '99px', mode: 'center' }
+            ];
+
+            barPresets.forEach((b, idx) => {
+                const bars = Array.from({ length: b.count }, (_, i) => {
+                    let delay = 0;
+                    if (b.mode === 'wave') delay = i * 0.11;
+                    else if (b.mode === 'center') delay = Math.abs(i - (b.count - 1) / 2) * 0.14;
+                    else delay = (i % 2) * 0.28;
+                    return `  <span class="loader-bar-item" style="width:${b.w};height:${b.h};border-radius:${b.rad};animation-delay:${delay.toFixed(2)}s"></span>`;
+                }).join('\n');
+
+                loadersData.push({
+                    id: `bar-ext-${idx + 1}`,
+                    category: 'fluid',
+                    name: b.name,
+                    tag: 'Harmonic Bars',
+                    description: `${b.count}-element vertical rhythm array modulated with ${b.mode} phase timing.`,
+                    html: `<div class="loader-bar-sys" role="status" aria-label="Loading">\n${bars}\n</div>`,
+                    css: `.loader-bar-sys {\n  --color: #38bdf8;\n  --size: 64px;\n  --speed: 1.6s;\n  width: var(--size);\n  height: var(--size);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7%;\n}\n.loader-bar-item {\n  background: var(--color);\n  animation: bar-bounce var(--speed) ease-in-out infinite;\n}\n@keyframes bar-bounce {\n  0%, 100% { transform: scaleY(0.25); opacity: 0.45; }\n  50% { transform: scaleY(1); opacity: 1; }\n}`,
+                    js: `// Toggle active state on harmonic bars\ndocument.querySelectorAll('.loader-bar-item').forEach(b => {\n  b.style.animationPlayState = 'running';\n});`
+                });
+            });
+
+            const geoPresets = [
+                { name: 'Hyper Cube Morph', layers: 2, rad1: '12%', rad2: '50%', rot: 45 },
+                { name: 'Octagon Fold', layers: 3, rad1: '24%', rad2: '8%', rot: 30 },
+                { name: 'Diamond Nest', layers: 3, rad1: '6%', rad2: '50%', rot: 45 },
+                { name: 'Squircle Pulse', layers: 2, rad1: '36%', rad2: '14%', rot: 0 },
+                { name: 'Kinetic Rhombus', layers: 4, rad1: '4%', rad2: '30%', rot: 45 },
+                { name: 'Portal Frame', layers: 3, rad1: '50%', rad2: '10%', rot: 90 },
+                { name: 'Mirage Planes', layers: 4, rad1: '18%', rad2: '50%', rot: 22 },
+                { name: 'Monolith Twist', layers: 2, rad1: '0%', rad2: '35%', rot: 45 },
+                { name: 'Crystal Core', layers: 3, rad1: '15%', rad2: '45%', rot: 60 },
+                { name: 'Aether Frame', layers: 2, rad1: '28%', rad2: '50%', rot: 15 },
+                { name: 'Fractal Box', layers: 4, rad1: '8%', rad2: '40%', rot: 45 },
+                { name: 'Zenith Square', layers: 3, rad1: '20%', rad2: '50%', rot: 30 },
+                { name: 'Parallax Wire', layers: 3, rad1: '5%', rad2: '25%', rot: 15 },
+                { name: 'Torus Square', layers: 2, rad1: '42%', rad2: '12%', rot: 45 },
+                { name: 'Helios Frame', layers: 4, rad1: '16%', rad2: '50%', rot: 60 },
+                { name: 'Void Prism', layers: 3, rad1: '0%', rad2: '50%', rot: 45 },
+                { name: 'Nexus Aperture', layers: 2, rad1: '22%', rad2: '48%', rot: 30 }
+            ];
+
+            geoPresets.forEach((g, idx) => {
+                const layers = Array.from({ length: g.layers }, (_, i) => {
+                    const sizePct = 86 - i * 20;
+                    const delay = (i * 0.18).toFixed(2);
+                    const initRot = g.rot * i;
+                    return `  <span class="loader-geo-layer" style="width:${sizePct}%;height:${sizePct}%;border-radius:${i % 2 === 0 ? g.rad1 : g.rad2};transform:rotate(${initRot}deg);animation-delay:${delay}s"></span>`;
+                }).join('\n');
+
+                loadersData.push({
+                    id: `geo-ext-${idx + 1}`,
+                    category: '3d',
+                    name: g.name,
+                    tag: 'Geometric 3D',
+                    description: `${g.layers}-tier nested polygon wireframe alternating between ${g.rad1} and ${g.rad2} corner radii.`,
+                    html: `<div class="loader-geo-sys" role="status" aria-label="Loading">\n${layers}\n</div>`,
+                    css: `.loader-geo-sys {\n  --color: #38bdf8;\n  --size: 64px;\n  --speed: 1.6s;\n  width: var(--size);\n  height: var(--size);\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.loader-geo-layer {\n  position: absolute;\n  border: 2px solid var(--color);\n  animation: geo-morph var(--speed) cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;\n}\n@keyframes geo-morph {\n  0% { transform: rotate(0deg) scale(1); }\n  100% { transform: rotate(180deg) scale(0.6); }\n}`,
+                    js: `// Update geometric border thickness\ndocument.querySelectorAll('.loader-geo-layer').forEach(l => {\n  l.style.borderWidth = '2.5px';\n});`
+                });
+            });
+
+            const svgPresets = [
+                { name: 'Vector Triangle', shape: '<polygon class="loader-svg-stroke" points="32,8 56,52 8,52" stroke-width="3.5" stroke-dasharray="150"/>' },
+                { name: 'Starlight Path', shape: '<polygon class="loader-svg-stroke" points="32,6 39,24 58,24 43,36 48,54 32,43 16,54 21,36 6,24 25,24" stroke-width="3" stroke-dasharray="190"/>' },
+                { name: 'Sine Wave Trace', shape: '<path class="loader-svg-stroke" d="M4,32 Q18,8 32,32 T60,32" stroke-width="4" stroke-dasharray="90"/>' },
+                { name: 'Pentagon Laser', shape: '<polygon class="loader-svg-stroke" points="32,6 56,24 47,54 17,54 8,24" stroke-width="3.5" stroke-dasharray="165"/>' },
+                { name: 'Dual Chevron', shape: '<path class="loader-svg-stroke" d="M14,22 L32,10 L50,22 M14,42 L32,30 L50,42" stroke-width="3.5" stroke-dasharray="110"/>' },
+                { name: 'Crosshair Vector', shape: '<circle class="loader-svg-stroke" cx="32" cy="32" r="22" stroke-width="3" stroke-dasharray="140"/><path class="loader-svg-stroke" d="M32,4 V16 M32,48 V60 M4,32 H16 M48,32 H60" stroke-width="3" stroke-dasharray="40"/>' },
+                { name: 'Diamond Stroke', shape: '<polygon class="loader-svg-stroke" points="32,6 58,32 32,58 6,32" stroke-width="3.5" stroke-dasharray="155"/>' },
+                { name: 'Clover Loop', shape: '<path class="loader-svg-stroke" d="M32,32 C16,8 8,24 32,32 C56,8 48,24 32,32 C56,56 48,40 32,32 C16,56 8,40 32,32 Z" stroke-width="3" stroke-dasharray="180"/>' },
+                { name: 'Shield Trace', shape: '<path class="loader-svg-stroke" d="M32,6 L52,14 V30 C52,44 32,56 32,56 C32,56 12,44 12,30 V14 Z" stroke-width="3.5" stroke-dasharray="150"/>' },
+                { name: 'Spiral Coil', shape: '<path class="loader-svg-stroke" d="M32,32 m0,-4 a4,4 0 1,1 0,8 a8,8 0 1,1 0,-16 a12,12 0 1,1 0,24 a16,16 0 1,1 0,-32" stroke-width="3" stroke-dasharray="170"/>' },
+                { name: 'Octagon Vector', shape: '<polygon class="loader-svg-stroke" points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" stroke-width="3.5" stroke-dasharray="175"/>' },
+                { name: 'Lightning Bolt', shape: '<polyline class="loader-svg-stroke" points="36,6 16,34 32,34 26,58 48,28 32,28 36,6" stroke-width="3" stroke-dasharray="150"/>' },
+                { name: 'Archway Gate', shape: '<path class="loader-svg-stroke" d="M14,54 V26 A18,18 0 0,1 50,26 V54" stroke-width="4" stroke-dasharray="120"/>' },
+                { name: 'Twin Brackets', shape: '<path class="loader-svg-stroke" d="M22,12 L10,32 L22,52 M42,12 L54,32 L42,52" stroke-width="4" stroke-dasharray="95"/>' },
+                { name: 'Orbiting Arc', shape: '<circle class="loader-svg-stroke" cx="32" cy="32" r="24" stroke-width="4" stroke-dasharray="110 45"/>' },
+                { name: 'Cube Isometric', shape: '<polygon class="loader-svg-stroke" points="32,6 54,19 54,45 32,58 10,45 10,19" stroke-width="3" stroke-dasharray="160"/><polyline class="loader-svg-stroke" points="10,19 32,32 54,19 M32,32 V58" stroke-width="2.5" stroke-dasharray="90"/>' }
+            ];
+
+            svgPresets.forEach((s, idx) => {
+                loadersData.push({
+                    id: `svg-ext-${idx + 1}`,
+                    category: 'svg',
+                    name: s.name,
+                    tag: 'SVG Vector',
+                    description: `Scalable vector stroke-dashoffset trace rendering a crisp ${s.name.toLowerCase()} path.`,
+                    html: `<div class="loader-svg-sys" role="status" aria-label="Loading">\n  <svg viewBox="0 0 64 64">\n    ${s.shape}\n  </svg>\n</div>`,
+                    css: `.loader-svg-sys {\n  --color: #38bdf8;\n  --size: 64px;\n  --speed: 1.6s;\n  width: var(--size);\n  height: var(--size);\n}\n.loader-svg-sys svg {\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n.loader-svg-stroke {\n  fill: none;\n  stroke: var(--color);\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  animation: svg-dash var(--speed) ease-in-out infinite;\n}\n@keyframes svg-dash {\n  0% { stroke-dashoffset: 220; }\n  50% { stroke-dashoffset: 0; }\n  100% { stroke-dashoffset: -220; }\n}`,
+                    js: `// Change SVG stroke width dynamically\ndocument.querySelectorAll('.loader-svg-stroke').forEach(p => {\n  p.setAttribute('stroke-width', '4');\n});`
+                });
+            });
+        })();
+
+        // =========================================================================
+        // APP STATE & INITIALIZATION
+        // =========================================================================
+        let activeLoader = null;
+        let activeTab = 'html';
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let lightStage = false;
+        let currentColor = '#38bdf8';
+        let currentSpeed = '1.6s';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGrid();
+            lucide.createIcons();
+        });
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderGrid();
+            lucide.createIcons();
+        }
+
+        function pickRandomLoader() {
+            const random = loadersData[Math.floor(Math.random() * loadersData.length)];
+            if (random) openModal(random.id);
+        }
+
+        function toggleBgPreview() {
+            lightStage = !lightStage;
+            const btn = document.getElementById('surfaceToggleBtn');
+            if (btn) btn.textContent = lightStage ? 'Dark Stage' : 'Light Stage';
+            renderGrid();
+            lucide.createIcons();
+        }
+
+        function filterCategory(category, btnEl) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-zinc-950', 'font-semibold');
+                btn.classList.add('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-400');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-400');
+                btnEl.classList.add('bg-sky-500', 'text-zinc-950', 'font-semibold');
+            }
+            renderGrid();
+            lucide.createIcons();
+        }
+
+        // Render all loader cards into the grid
+        function renderGrid() {
+            const grid = document.getElementById('loadersGrid');
+            const filtered = loadersData.filter(l => {
+                const matchesCat = activeCategory === 'all' || l.category === activeCategory;
+                const matchesSearch = !searchQuery || 
+                    l.name.toLowerCase().includes(searchQuery) || 
+                    l.tag.toLowerCase().includes(searchQuery) || 
+                    l.description.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            const countBadge = document.getElementById('loaderCountBadge');
+            if (countBadge) {
+                countBadge.textContent = `${filtered.length} loader${filtered.length === 1 ? '' : 's'}`;
+            }
+
+            const stageBgClass = lightStage 
+                ? 'bg-zinc-100 border-zinc-300' 
+                : 'bg-obsidian/70 border-zinc-800/60';
+
+            grid.innerHTML = filtered.map(loader => `
+                <article 
+                    onclick="openModal('${loader.id}')"
+                    class="group relative bg-surface/90 hover:bg-zinc-900 border border-zinc-800/90 hover:border-sky-500/50 rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/5 flex flex-col justify-between"
+                >
+                    <!-- Top Meta -->
+                    <div class="flex items-center justify-between mb-3.5">
+                        <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-zinc-800/80 text-zinc-400 group-hover:text-sky-300 group-hover:bg-sky-500/10 transition-colors">
+                            ${loader.tag}
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-xs text-zinc-500 group-hover:text-white transition-colors">
+                            <span>Code</span>
+                            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Loader Display Stage -->
+                    <div class="h-36 my-1 rounded-xl ${stageBgClass} border flex items-center justify-center relative overflow-hidden transition-colors">
+                        <div class="transform group-hover:scale-110 transition-transform duration-300">
+                            ${loader.html}
+                        </div>
+                    </div>
+
+                    <!-- Bottom Title & Description -->
+                    <div class="mt-4">
+                        <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-sky-400 transition-colors">
+                            ${loader.name}
+                        </h3>
+                        <p class="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+                            ${loader.description}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // =========================================================================
+        // GLOBAL CUSTOMIZATION CONTROLS
+        // =========================================================================
+        function setGlobalColor(hex) {
+            currentColor = hex;
+            document.documentElement.style.setProperty('--loader-color', hex);
+            
+            // Sync inputs
+            const headerPicker = document.getElementById('customColorInput');
+            const modalPicker = document.getElementById('modalColorInput');
+            const hexLabel = document.getElementById('colorHexLabel');
+            if (headerPicker) headerPicker.value = hex;
+            if (modalPicker) modalPicker.value = hex;
+            if (hexLabel) hexLabel.textContent = hex;
+
+            // Update active ring on swatches
+            document.querySelectorAll('.color-swatch').forEach(btn => {
+                if (btn.dataset.color.toLowerCase() === hex.toLowerCase()) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-zinc-900', 'ring-white');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-zinc-900', 'ring-white');
+                }
+            });
+
+            // Refresh code snippet in modal if open so copied CSS reflects chosen color
+            if (activeLoader) {
+                renderCodeTab();
+            }
+        }
+
+        function setGlobalSpeed(speed, btnEl) {
+            currentSpeed = speed;
+            document.documentElement.style.setProperty('--loader-speed', speed);
+
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.classList.remove('bg-zinc-800', 'text-white', 'font-medium', 'shadow-sm');
+                btn.classList.add('text-zinc-400');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('text-zinc-400');
+                btnEl.classList.add('bg-zinc-800', 'text-white', 'font-medium', 'shadow-sm');
+            }
+        }
+
+        function updateStageSize(px) {
+            const mount = document.getElementById('modalLoaderMount');
+            const label = document.getElementById('sizeLabel');
+            if (mount) {
+                mount.style.setProperty('--loader-size', `${px}px`);
+            }
+            if (label) {
+                label.textContent = `${px}px`;
+            }
+        }
+
+        // =========================================================================
+        // MODAL & CODE INSPECTOR LOGIC
+        // =========================================================================
+        function openModal(loaderId) {
+            activeLoader = loadersData.find(l => l.id === loaderId);
+            if (!activeLoader) return;
+
+            document.getElementById('modalTitle').textContent = activeLoader.name;
+            document.getElementById('modalBadge').textContent = activeLoader.tag;
+            document.getElementById('modalDesc').textContent = activeLoader.description;
+            
+            const mount = document.getElementById('modalLoaderMount');
+            mount.innerHTML = activeLoader.html;
+            mount.style.setProperty('--loader-size', '64px');
+            document.getElementById('modalSizeSlider').value = 64;
+            document.getElementById('sizeLabel').textContent = '64px';
+
+            // Reset tab to HTML
+            switchTab('html');
+
+            const modal = document.getElementById('codeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('codeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            activeLoader = null;
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        document.getElementById('codeModal').addEventListener('click', (e) => {
+            if (e.target.id === 'codeModal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && activeLoader) closeModal();
+        });
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.code-tab').forEach(btn => {
+                btn.classList.remove('bg-zinc-800', 'text-white');
+                btn.classList.add('text-zinc-400');
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-zinc-400');
+                activeBtn.classList.add('bg-zinc-800', 'text-white');
+            }
+            renderCodeTab();
+        }
+
+        function getFormattedCode() {
+            if (!activeLoader) return '';
+            if (activeTab === 'html') return activeLoader.html;
+            if (activeTab === 'css') {
+                // Inject user's currently selected color into the copied CSS
+                return activeLoader.css.replace(/#38bdf8/g, currentColor);
+            }
+            if (activeTab === 'js') {
+                return activeLoader.js.replace(/#38bdf8/g, currentColor);
+            }
+            return '';
+        }
+
+        function renderCodeTab() {
+            const codeDisplay = document.getElementById('codeDisplay');
+            codeDisplay.textContent = getFormattedCode();
+        }
+
+        // =========================================================================
+        // CLIPBOARD COPY UTILITY (Iframe Safe)
+        // =========================================================================
+        function copyActiveCode() {
+            const code = getFormattedCode();
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast(`Copied ${activeTab.toUpperCase()} snippet to clipboard!`);
+                
+                const btnText = document.getElementById('copyBtnText');
+                btnText.textContent = 'Copied!';
+                setTimeout(() => {
+                    btnText.textContent = 'Copy Code';
+                }, 1800);
+            } catch (err) {
+                showToast('Unable to copy automatically. Please select and copy manually.');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
